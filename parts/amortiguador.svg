@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f1f5f9"/>
+  <rect x="188" y="45" width="24" height="75" fill="#94a3b8"/>
+  <rect x="175" y="120" width="50" height="115" rx="6" fill="#0f172a"/>
+  <circle cx="200" cy="45" r="14" fill="#dc2626"/>
+  <circle cx="200" cy="240" r="14" fill="#dc2626"/>
+  <text x="200" y="278" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">AMORTIGUADOR</text>
+</svg>
