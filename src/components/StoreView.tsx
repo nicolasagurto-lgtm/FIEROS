@@ -96,6 +96,23 @@ export const StoreView: React.FC = () => {
     };
   }, []);
 
+  const handleLoadMore = async () => {
+    if (!lastDoc || loadingMore) return;
+    setLoadingMore(true);
+    try {
+      const { items: moreItems, lastDoc: nextCursor, hasMore: more } = await fetchStoreCatalog(48, lastDoc);
+      if (moreItems.length > 0) {
+        setItems((prev) => [...prev, ...moreItems]);
+      }
+      setLastDoc(nextCursor);
+      setHasMore(more);
+    } catch (err) {
+      console.error('Error cargando más productos:', err);
+    } finally {
+      setLoadingMore(false);
+    }
+  };
+
   const categories = Array.from(
     new Set(items.map((i) => i.category).filter(Boolean))
   );
@@ -558,6 +575,18 @@ export const StoreView: React.FC = () => {
               </div>
             ))}
           </div>
+          {hasMore && (
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2rem' }}>
+              <button
+                className="fg-btn-primary"
+                onClick={handleLoadMore}
+                disabled={loadingMore}
+                style={{ minWidth: '220px', opacity: loadingMore ? 0.7 : 1 }}
+              >
+                {loadingMore ? 'Cargando...' : 'Cargar más productos'}
+              </button>
+            </div>
+          )}
         )}
       </main>
       )}
