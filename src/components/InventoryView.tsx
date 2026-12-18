@@ -83,9 +83,36 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setForm((prev) => ({ ...prev, imageUrl: reader.result as string }));
-      }
+      if (typeof reader.result !== 'string') return;
+      const rawDataUrl = reader.result;
+      const img = new Image();
+      img.onload = () => {
+        const MAX_SIZE = 800;
+        let { width, height } = img;
+        if (width > MAX_SIZE || height > MAX_SIZE) {
+          const ratio = Math.min(MAX_SIZE / width, MAX_SIZE / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          setForm((prev) => ({ ...prev, imageUrl: rawDataUrl }));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        const webpDataUrl = canvas.toDataURL('image/webp', 0.8);
+        setForm((prev) => ({
+          ...prev,
+          imageUrl: webpDataUrl.startsWith('data:image/webp') ? webpDataUrl : rawDataUrl,
+        }));
+      };
+      img.onerror = () => {
+        setForm((prev) => ({ ...prev, imageUrl: rawDataUrl }));
+      };
+      img.src = rawDataUrl;
     };
     reader.readAsDataURL(file);
   };
