@@ -12,6 +12,9 @@ import {
   getDocs,
   query,
   limit,
+  startAfter,
+  type QueryDocumentSnapshot,
+  type DocumentData,
   type Firestore,
 } from 'firebase/firestore';
 import type { InventoryItem } from '../types';
@@ -57,11 +60,29 @@ export function subscribeInventory(
   });
 }
 
-export async function fetchStoreCatalog(maxItems = 48): Promise<InventoryItem[]> {
-  if (!db) return [];
-  const q = query(collection(db, COLLECTION_NAME), limit(maxItems));
+export interface CatalogPageResult {
+  items: InventoryItem[];
+  lastDoc: QueryDocumentSnapshot<DocumentData> | null;
+  hasMore: boolean;
+}
+
+export async function fetchStoreCatalog(
+  maxItems = 48,
+  cursor?: QueryDocumentSnapshot<DocumentData> | null
+): Promise<CatalogPageResult> {
+  if (!db) return { items: [], lastDoc: null, hasMore: false };
+  const colRef = collection(db, COLLECTION_NAME);
+  const q = cursor
+    ? query(colRef, startAfter(cursor), limit(maxItems))
+    : query(colRef, limit(maxItems));
   const snapshot = await getDocs(q);
-  return snapshot.docs.map((d) => d.data() as InventoryItem);
+  const items = snapshot.docs.map((d) => d.data() as InventoryItem);
+  const lastDoc = snapshot.docs.length > 0 ? snapshot.docs[snapshot.docs.length - 1] : null;
+  return {
+    items,
+    lastDoc,
+    hasMore: snapshot.docs.length === maxItems,
+  };
 }
 
 export async function saveInventoryItemToCloud(item: InventoryItem): Promise<void> {

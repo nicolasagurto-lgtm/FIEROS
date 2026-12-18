@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { InventoryItem } from '../types';
 import { isFirebaseConfigured, fetchStoreCatalog } from '../utils/firebase';
+import type { QueryDocumentSnapshot, DocumentData } from 'firebase/firestore';
 import '../store.css';
 
 const WHATSAPP_NUMBER = '56957130002';
@@ -45,6 +46,9 @@ export const StoreView: React.FC = () => {
     window.location.hash === '#catalogo' ? 'catalogo' : 'inicio'
   );
   const [carouselIndex, setCarouselIndex] = useState<number>(0);
+  const [lastDoc, setLastDoc] = useState<QueryDocumentSnapshot<DocumentData> | null>(null);
+  const [hasMore, setHasMore] = useState<boolean>(false);
+  const [loadingMore, setLoadingMore] = useState<boolean>(false);
 
   const goToTab = (tab: 'inicio' | 'catalogo') => {
     setActiveTab(tab);
@@ -72,9 +76,11 @@ export const StoreView: React.FC = () => {
 
     let cancelled = false;
     fetchStoreCatalog(48)
-      .then((cloudItems) => {
+      .then(({ items: cloudItems, lastDoc: cursor, hasMore: more }) => {
         if (cancelled || cloudItems.length === 0) return;
         setItems(cloudItems);
+        setLastDoc(cursor);
+        setHasMore(more);
         try {
           localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: cloudItems }));
         } catch {
@@ -393,6 +399,7 @@ export const StoreView: React.FC = () => {
                   <img
                     src={item.imageUrl}
                     alt={item.name}
+                    loading="lazy"
                     className="fg-card-img"
                   />
                 ) : (
