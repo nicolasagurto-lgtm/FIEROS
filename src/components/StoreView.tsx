@@ -535,6 +535,7 @@ export const StoreView: React.FC = () => {
             <p>Prueba con otra categoría o término de búsqueda.</p>
           </div>
         ) : (
+          <>
           <div className="fg-grid">
             {filtered.map((item) => (
               <div key={item.id} className="fg-card">
@@ -587,6 +588,7 @@ export const StoreView: React.FC = () => {
               </button>
             </div>
           )}
+          </>
         )}
       </main>
       )}
