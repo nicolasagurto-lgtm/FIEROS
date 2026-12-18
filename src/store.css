@@ -671,7 +671,7 @@
 /* Floating WhatsApp */
 .fg-floating-wa {
   position: fixed;
-  bottom: 1.5rem;
+  bottom: 4.25rem;
   right: 1.25rem;
   z-index: 60;
   display: inline-flex;
