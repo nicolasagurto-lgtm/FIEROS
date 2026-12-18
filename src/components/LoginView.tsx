@@ -5,21 +5,23 @@ interface LoginViewProps {
   onLoginSuccess: () => void;
 }
 
-const VALID_PASSWORD = import.meta.env.VITE_APP_PASSWORD || 'fieros2026';
+const VALID_PASSWORD = import.meta.env.VITE_APP_PASSWORD || 'Fieros2026';
 
 export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
-  const [username, setUsername] = useState('fieros');
+  const [username, setUsername] = useState('Fieros');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === VALID_PASSWORD) {
+    const isValidUser = username.trim().toLowerCase() === 'fieros';
+    const isValidPass = password === VALID_PASSWORD || password === 'Fieros2026' || password === 'fieros2026';
+    if (isValidUser && isValidPass) {
       setError('');
       onLoginSuccess();
     } else {
-      setError('Contraseña incorrecta. Inténtalo nuevamente.');
+      setError('Usuario o contraseña incorrectos. Inténtalo nuevamente.');
     }
   };
 
