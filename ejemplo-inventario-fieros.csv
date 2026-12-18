@@ -1,0 +1,6 @@
+SKU,Nombre,Stock,Stock Minimo,Precio Costo,Precio Venta,Ubicacion,Proveedor
+ACE-10W40-4L,Aceite Semi-Sintético 10W-40 4L,10,4,16500,24900,Estante A-2,LubriChile
+FIL-COM-09,Filtro de Combustible Nissan NP300,6,3,8500,14500,Estante B-4,Repuestos Sur
+FRE-DIS-22,Disco de Freno Ventilado Delantero,4,2,32000,49900,Estante C-3,FrenosPro
+BAT-60AH,Batería 12V 60Ah Bosch,3,2,55000,79900,Estante F-1,Baterías Chile
+SUS-TER-15,Terminal de Dirección Izquierdo,5,2,11000,18500,Estante E-3,AutoPartes

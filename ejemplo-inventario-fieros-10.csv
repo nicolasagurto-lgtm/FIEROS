@@ -1,0 +1,11 @@
+SKU,Nombre,Stock,Stock Minimo,Precio Costo,Precio Venta,Ubicacion,Proveedor
+ACE-0W20-4L,Aceite Sintético 0W-20 4L,8,3,24000,37900,Estante A-3,LubriChile
+FIL-CAB-12,Filtro de Cabina Carbón Activado,12,4,6500,11900,Estante B-5,Repuestos Sur
+FRE-BAL-07,Juego Balatas Traseras Tambor,5,2,19000,29900,Estante C-4,FrenosPro
+ENC-BOB-04,Bobina de Encendido Toyota Yaris,4,2,26000,41900,Estante D-2,AutoPartes
+SUS-BAN-11,Bandeja Suspensión Delantera Derecha,3,1,42000,64900,Estante E-4,AutoPartes
+ELE-ALT-90,Alternador 12V 90A Remanufacturado,2,1,85000,129900,Estante F-3,Eléctrica Sur
+REF-ANT-5L,Refrigerante Orgánico Rojo 5L,15,5,8900,14900,Estante A-5,LubriChile
+COR-DIS-03,Kit Correa de Distribución + Tensor,4,2,48000,74900,Estante G-1,Repuestos Sur
+EMB-KIT-08,Kit Embrague Completo 215mm,2,1,92000,139900,Estante G-3,FrenosPro
+ILU-H7-LED,Ampolleta LED H7 6000K (Par),7,3,14500,24900,Estante F-2,Eléctrica Sur
