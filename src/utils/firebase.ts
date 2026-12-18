@@ -1,11 +1,17 @@
 import { initializeApp } from 'firebase/app';
 import {
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
   getFirestore,
   collection,
   doc,
   setDoc,
   deleteDoc,
   onSnapshot,
+  getDocs,
+  query,
+  limit,
   type Firestore,
 } from 'firebase/firestore';
 import type { InventoryItem } from '../types';
@@ -27,7 +33,15 @@ let db: Firestore | null = null;
 
 if (isFirebaseConfigured) {
   const app = initializeApp(firebaseConfig);
-  db = getFirestore(app);
+  try {
+    db = initializeFirestore(app, {
+      localCache: persistentLocalCache({
+        tabManager: persistentMultipleTabManager(),
+      }),
+    });
+  } catch {
+    db = getFirestore(app);
+  }
 }
 
 const COLLECTION_NAME = 'fieros_inventory';
@@ -41,6 +55,13 @@ export function subscribeInventory(
     const items: InventoryItem[] = snapshot.docs.map((d) => d.data() as InventoryItem);
     onData(items);
   });
+}
+
+export async function fetchStoreCatalog(maxItems = 48): Promise<InventoryItem[]> {
+  if (!db) return [];
+  const q = query(collection(db, COLLECTION_NAME), limit(maxItems));
+  const snapshot = await getDocs(q);
+  return snapshot.docs.map((d) => d.data() as InventoryItem);
 }
 
 export async function saveInventoryItemToCloud(item: InventoryItem): Promise<void> {

@@ -13,7 +13,7 @@ import {
   Flame,
 } from 'lucide-react';
 import type { InventoryItem } from '../types';
-import { isFirebaseConfigured, subscribeInventory } from '../utils/firebase';
+import { isFirebaseConfigured, fetchStoreCatalog } from '../utils/firebase';
 import '../store.css';
 
 const WHATSAPP_NUMBER = '56957130002';
@@ -54,10 +54,40 @@ export const StoreView: React.FC = () => {
 
   useEffect(() => {
     if (!isFirebaseConfigured) return;
-    const unsub = subscribeInventory((cloudItems) => {
-      if (cloudItems.length > 0) setItems(cloudItems);
-    });
-    return () => unsub();
+    const CACHE_KEY = 'fieros_store_cache_v1';
+    const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutos
+
+    try {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) {
+        const { ts, data } = JSON.parse(cached) as { ts: number; data: InventoryItem[] };
+        if (Date.now() - ts < CACHE_TTL_MS && Array.isArray(data) && data.length > 0) {
+          setItems(data);
+          return;
+        }
+      }
+    } catch {
+      // Ignorar errores de parseo de caché
+    }
+
+    let cancelled = false;
+    fetchStoreCatalog(48)
+      .then((cloudItems) => {
+        if (cancelled || cloudItems.length === 0) return;
+        setItems(cloudItems);
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: cloudItems }));
+        } catch {
+          // Ignorar si localStorage está lleno
+        }
+      })
+      .catch((err) => {
+        console.error('Error cargando catálogo:', err);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const categories = Array.from(
